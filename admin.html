@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KLYZORA STUDIO — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #04070f;
+      --sidebar: #070d1c;
+      --card:    #0c1224;
+      --card2:   #0a1020;
+      --border:  #1a2d5a;
+      --accent:  #00d4ff;
+      --accent2: #7b2fff;
+      --accent3: #ff2d78;
+      --green:   #4ade80;
+      --orange:  #fb923c;
+      --yellow:  #fbbf24;
+      --text:    #e0eaff;
+      --muted:   #4a6080;
+    }
+
+    html, body { height: 100%; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ══ LAYOUT ══ */
+    .layout { display: flex; height: 100vh; height: 100svh; position: relative; z-index: 1; }
+
+    /* ══ SIDEBAR ══ */
+    .sidebar {
+      width: 240px; flex-shrink: 0;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      padding: 24px 0;
+      position: relative; overflow: hidden;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+
+    .sidebar::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(123,47,255,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .sb-logo {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 20px 24px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+
+    .sb-logo-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 0 15px rgba(0,212,255,.25);
+    }
+
+    .sb-logo-text {
+      font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1rem; letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .sb-logo-sub { font-size: .58rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 1px; }
+
+    .sb-section { padding: 0 12px; margin-bottom: 8px; }
+    .sb-section-label { font-size: .6rem; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; padding: 4px 8px 8px; }
+
+    .sb-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px; border-radius: 10px;
+      cursor: pointer; transition: all .2s;
+      font-size: .85rem; color: var(--muted);
+      border: 1px solid transparent; margin-bottom: 2px;
+    }
+
+    .sb-item:hover { background: rgba(0,212,255,.05); color: var(--text); }
+
+    .sb-item.active {
+      background: rgba(0,212,255,.08); color: var(--accent);
+      border-color: rgba(0,212,255,.15);
+      box-shadow: 0 0 10px rgba(0,212,255,.08);
+    }
+
+    .sb-item .sb-icon { font-size: 1rem; }
+    .sb-item .sb-badge {
+      margin-left: auto; background: var(--accent2); color: white;
+      font-size: .62rem; padding: 2px 7px; border-radius: 10px; font-weight: 600;
+    }
+
+    .sb-spacer { flex: 1; }
+
+    .sb-user {
+      margin: 0 12px;
+      padding: 12px; border-radius: 12px;
+      background: rgba(0,212,255,.04); border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .sb-avatar {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+
+    .sb-user-name { font-size: .82rem; font-weight: 600; }
+    .sb-user-role { font-size: .65rem; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
+
+    .sb-logout {
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: .85rem; transition: color .2s;
+      padding: 4px; margin-left: auto;
+    }
+
+    .sb-logout:hover { color: var(--accent3); }
+
+    /* ══ MAIN CONTENT ══ */
+    .main { flex: 1; overflow-y: auto; padding: 28px 32px; }
+
+    .main::-webkit-scrollbar { width: 5px; }
+    .main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    /* ══ HEADER ══ */
+    .page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .page-title { font-family: 'Orbitron', monospace; font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; }
+    .page-sub   { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+
+    .refresh-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 10px;
+      background: rgba(0,212,255,.07); border: 1px solid rgba(0,212,255,.2);
+      color: var(--accent); font-size: .8rem; cursor: pointer;
+      transition: all .2s; font-family: 'Inter', sans-serif;
+    }
+
+    .refresh-btn:hover { background: rgba(0,212,255,.14); }
+
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.4; transform:scale(.7); } }
+
+    /* ══ STAT CARDS ══ */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    }
+
+    .stat-card.cyan::before   { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+    .stat-card.purple::before { background: linear-gradient(90deg, transparent, var(--accent2), transparent); }
+    .stat-card.pink::before   { background: linear-gradient(90deg, transparent, var(--accent3), transparent); }
+    .stat-card.green::before  { background: linear-gradient(90deg, transparent, var(--green), transparent); }
+
+    .stat-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 12px;
+    }
+
+    .stat-card.cyan   .stat-icon { background: rgba(0,212,255,.1); }
+    .stat-card.purple .stat-icon { background: rgba(123,47,255,.1); }
+    .stat-card.pink   .stat-icon { background: rgba(255,45,120,.1); }
+    .stat-card.green  .stat-icon { background: rgba(74,222,128,.1); }
+
+    .stat-value {
+      font-family: 'Orbitron', monospace; font-size: 1.7rem; font-weight: 700;
+      line-height: 1; margin-bottom: 5px;
+    }
+
+    .stat-card.cyan   .stat-value { color: var(--accent); }
+    .stat-card.purple .stat-value { color: var(--accent2); }
+    .stat-card.pink   .stat-value { color: var(--accent3); }
+    .stat-card.green  .stat-value { color: var(--green); }
+
+    .stat-label { font-size: .78rem; color: var(--muted); letter-spacing: .3px; }
+
+    /* ══ SECTION PANELS ══ */
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-family: 'Orbitron', monospace; font-size: .85rem; font-weight: 700;
+      letter-spacing: 1px; color: var(--text);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .panel-badge {
+      background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.2);
+      color: var(--accent); font-size: .65rem; padding: 2px 8px; border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ══ SEARCH BAR ══ */
+    .search-wrap {
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .search-input {
+      background: rgba(0,0,0,.3); border: 1px solid var(--border);
+      border-radius: 9px; padding: 7px 12px 7px 34px;
+      color: var(--text); font-family: 'Inter', sans-serif; font-size: .82rem;
+      outline: none; width: 200px; transition: border-color .2s;
+      position: relative;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--muted); }
+
+    .search-wrap-inner { position: relative; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: .8rem; opacity: .5; }
+
+    /* ══ TABLE ══ */
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead th {
+      background: rgba(0,0,0,.3); padding: 12px 18px;
+      text-align: left; font-size: .7rem; color: var(--muted);
+      letter-spacing: 1px; text-transform: uppercase; font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 13px 18px; border-bottom: 1px solid rgba(26,45,90,.4);
+      font-size: .85rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover td { background: rgba(0,212,255,.025); }
+
+    /* ══ USER ROW ══ */
+    .user-cell { display: flex; align-items: center; gap: 11px; }
+
+    .user-avatar {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: .82rem; font-weight: 700; flex-shrink: 0;
+      font-family: 'Orbitron', monospace; color: white;
+      box-shadow: 0 0 10px rgba(0,212,255,.15);
+    }
+
+    .user-name { font-weight: 600; font-size: .88rem; }
+    .user-id   { font-size: .68rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 8px; font-size: .7rem; font-weight: 600;
+    }
+
+    .badge.admin  { background: rgba(123,47,255,.15); border: 1px solid rgba(123,47,255,.3); color: #a78bff; }
+    .badge.user   { background: rgba(0,212,255,.08);  border: 1px solid rgba(0,212,255,.2);  color: var(--accent); }
+    .badge.pro    { background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3); color: #f59e0b; }
+
+    .date-cell { font-size: .8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+    .never-cell { font-size: .78rem; color: var(--border); font-style: italic; }
+
+    /* ══ ACTION BUTTONS ══ */
+    .tbl-btn {
+      padding: 5px 11px; border-radius: 7px; font-size: .72rem;
+      cursor: pointer; transition: all .2s; font-family: 'Inter', sans-serif;
+      font-weight: 500; border: 1px solid transparent;
+    }
+
+    .tbl-btn.delete  { background: rgba(255,45,120,.1); border-color: rgba(255,45,120,.25); color: #ff6b9d; }
+    .tbl-btn.delete:hover { background: rgba(255,45,120,.2); }
+    .tbl-btn.promote { background: rgba(123,47,255,.1); border-color: rgba(123,47,255,.25); color: #a78bff; margin-right: 5px; }
+    .tbl-btn.promote:hover { background: rgba(123,47,255,.2); }
+
+    /* ══ LOG ENTRIES ══ */
+    .log-entry {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 13px 22px; border-bottom: 1px solid rgba(26,45,90,.4);
+    }
+
+    .log-entry:last-child { border-bottom: none; }
+
+    .log-dot-wrap { padding-top: 2px; }
+
+    .log-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      box-shadow: 0 0 8px currentColor; flex-shrink: 0;
+    }
+
+    .log-dot.register { color: var(--green);   background: var(--green); }
+    .log-dot.login    { color: var(--accent);  background: var(--accent); }
+    .log-dot.failed   { color: var(--accent3); background: var(--accent3); }
+    .log-dot.other    { color: var(--muted);   background: var(--muted); }
+
+    .log-info { flex: 1; }
+    .log-line1 { font-size: .84rem; }
+    .log-line1 strong { color: var(--accent); }
+    .log-line2 { font-size: .72rem; color: var(--muted); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+
+    .log-time { font-size: .7rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; white-space: nowrap; padding-top: 2px; }
+
+    /* ══ EMPTY STATE ══ */
+    .empty-state {
+      text-align: center; padding: 48px 24px; color: var(--muted);
+    }
+
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 12px; opacity: .4; }
+    .empty-state p { font-size: .85rem; }
+
+    /* ══ PAGE VIEWS ══ */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* ══ LOADING ══ */
+    .loading {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 40px; color: var(--muted); font-size: .85rem;
+    }
+
+    .spin { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ══ NOTIFICATION TOAST ══ */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 100;
+      padding: 12px 20px; border-radius: 12px;
+      font-size: .84rem; font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,.4);
+      transform: translateX(120%); transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .toast.success { background: rgba(4,20,12,.95); border: 1px solid rgba(74,222,128,.3); color: var(--green); }
+    .toast.error   { background: rgba(20,4,10,.95);  border: 1px solid rgba(255,45,120,.3);  color: #ff6b9d; }
+    .toast.show    { transform: translateX(0); }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .sidebar    { width: 200px; }
+      .main       { padding: 20px; }
+    }
+
+    /* ══ MOBILE TOPBAR ══ */
+    .mob-topbar {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; height: 48px; z-index: 200;
+      background: var(--sidebar); border-bottom: 1px solid var(--border);
+      align-items: center; justify-content: space-between; padding: 0 14px;
+    }
+    .mob-title {
+      font-family: 'Orbitron', monospace; font-size: .72rem; font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .mob-back {
+      font-size: .72rem; color: var(--muted); text-decoration: none;
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .mob-refresh {
+      background: none; border: none; color: var(--accent); cursor: pointer;
+      font-size: 16px; padding: 4px; border-radius: 6px;
+    }
+
+    /* ══ MOBILE TAB BAR ══ */
+    .mob-tabs {
+      display: none;
+      position: fixed; top: 48px; left: 0; right: 0; z-index: 199;
+      background: var(--sidebar); border-bottom: 1px solid var(--border);
+      flex-direction: row; overflow-x: auto; scrollbar-width: none;
+      height: 44px;
+    }
+    .mob-tabs::-webkit-scrollbar { display: none; }
+    .mob-tab {
+      flex-shrink: 0; display: flex; align-items: center; gap: 5px;
+      padding: 0 14px; height: 44px; border: none; background: none;
+      color: var(--muted); font-size: .75rem; font-family: 'Inter', sans-serif;
+      font-weight: 500; cursor: pointer; white-space: nowrap;
+      border-bottom: 2px solid transparent; transition: color .15s, border-color .15s;
+    }
+    .mob-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ══ MOBILE RESPONSIVE ══ */
+    @media (max-width: 700px) {
+      .mob-topbar { display: flex; }
+      .mob-tabs   { display: flex; }
+
+      .layout { flex-direction: column; height: auto; min-height: 100svh; padding-top: 92px; }
+
+      /* Hide desktop sidebar completely */
+      .sidebar { display: none; }
+
+      /* Main fills full width */
+      .main { padding: 14px 12px; width: 100%; }
+
+      /* Stats: 2x2 */
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+      .stat-card { padding: 14px 12px; border-radius: 12px; }
+      .stat-icon { width: 32px; height: 32px; font-size: .95rem; margin-bottom: 8px; }
+      .stat-value { font-size: 1.4rem; }
+      .stat-label { font-size: .7rem; }
+
+      /* Page header */
+      .page-header { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+      .page-title { font-size: .9rem; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .refresh-btn { font-size: .72rem; padding: 7px 12px; }
+
+      /* Panels */
+      .panel { border-radius: 12px; margin-bottom: 14px; }
+      .panel-header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+      .panel-title { font-size: .76rem; }
+
+      /* Tables */
+      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { min-width: 480px; }
+      thead th { padding: 9px 12px; font-size: .64rem; }
+      tbody td { padding: 9px 12px; font-size: .78rem; }
+
+      /* Log entries */
+      .log-entry { padding: 10px 14px; gap: 10px; }
+      .log-dot { width: 8px; height: 8px; }
+      .log-line1 { font-size: .79rem; }
+      .log-line2 { font-size: .67rem; }
+      .log-time { font-size: .64rem; }
+
+      /* Search */
+      .search-input { width: 120px; font-size: .76rem; }
+
+      /* User cells */
+      .user-cell { gap: 8px; }
+      .user-avatar { width: 28px; height: 28px; font-size: .7rem; }
+      .user-name { font-size: .8rem; }
+      .user-id { font-size: .6rem; }
+      .tbl-btn { padding: 4px 8px; font-size: .67rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mobile top bar (fixed) -->
+<div class="mob-topbar">
+  <a href="/index.html" class="mob-back">← Chat</a>
+  <span class="mob-title">KLYZORA ADMIN</span>
+  <button class="mob-refresh" onclick="loadAll()" title="Refresh">🔄</button>
+</div>
+
+<!-- Mobile tab bar (fixed, below topbar) -->
+<div class="mob-tabs" id="mobTabs">
+  <button class="mob-tab active" data-view="dashboard" onclick="showView('dashboard')">📊 Dashboard</button>
+  <button class="mob-tab" data-view="users"     onclick="showView('users')">👥 Users</button>
+  <button class="mob-tab" data-view="logs"      onclick="showView('logs')">📋 Activity</button>
+  <button class="mob-tab" data-view="security"  onclick="showView('security')">🛡 Security</button>
+</div>
+
+<div class="layout">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">⬡</div>
+      <div>
+        <div class="sb-logo-text">KLYZORA STUDIO</div>
+        <div class="sb-logo-sub">Admin Panel</div>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Navigation</div>
+      <div class="sb-item active" onclick="showView('dashboard')">
+        <span class="sb-icon">📊</span> Dashboard
+      </div>
+      <div class="sb-item" onclick="showView('users')">
+        <span class="sb-icon">👥</span> Utilisateurs
+        <span class="sb-badge" id="sbUserCount">—</span>
+      </div>
+      <div class="sb-item" onclick="showView('logs')">
+        <span class="sb-icon">📋</span> Activité
+        <span class="sb-badge" id="sbLogCount">—</span>
+      </div>
+      <div class="sb-item" onclick="showView('security')">
+        <span class="sb-icon">🛡️</span> Sécurité
+        <span class="sb-badge" id="sbSecCount" style="background:var(--accent3)">—</span>
+      </div>
+    </div>
+
+    <div class="sb-section" style="margin-top: 16px;">
+      <div class="sb-section-label">Système</div>
+      <div class="sb-item" onclick="window.location.href='/index.html'">
+        <span class="sb-icon">🤖</span> Chat AI
+      </div>
+    </div>
+
+    <div class="sb-spacer"></div>
+
+    <div class="sb-user">
+      <div class="sb-avatar">⬡</div>
+      <div>
+        <div class="sb-user-name" id="sbUsername">admin</div>
+        <div class="sb-user-role">ADMIN</div>
+      </div>
+      <button class="sb-logout" title="Déconnexion" onclick="doLogout()">⏻</button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <!-- ══ DASHBOARD VIEW ══ -->
+    <div class="page-view active" id="view-dashboard">
+
+      <div class="page-header">
+        <div>
+          <div class="page-title">TABLEAU DE BORD</div>
+          <div class="page-sub">Vue d'ensemble du système KLYZORA STUDIO</div>
+        </div>
+        <div class="header-actions">
+          <div class="live-dot"></div>
+          <button class="refresh-btn" onclick="loadAll()">🔄 Actualiser</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card cyan">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-label">Total utilisateurs</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">🔑</div>
+          <div class="stat-value" id="statLoginToday">—</div>
+          <div class="stat-label">Connexions aujourd'hui</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">🆕</div>
+          <div class="stat-value" id="statNewToday">—</div>
+          <div class="stat-label">Nouveaux aujourd'hui</div>
+        </div>
+        <div class="stat-card pink">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-value" id="statFailed">—</div>
+          <div class="stat-label">Échecs connexion</div>
+        </div>
+      </div>
+
+      <!-- Recent users -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            👥 Derniers inscrits
+            <span class="panel-badge" id="recentCount">—</span>
+          </div>
+          <button class="refresh-btn" onclick="showView('users')">Voir tout →</button>
+        </div>
+        <div id="recentUsersBody">
+          <div class="loading"><div class="spin"></div>Chargement...</div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            ⚡ Activité récente
+            <span class="panel-badge" id="recentLogCount">—</span>
+          </div>
+          <button class="refresh-btn" onclick="showView('logs')">Voir tout →</button>
+        </div>
+        <div id="recentLogsBody">
+          <div class="loading"><div class="spin"></div>Chargement...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ USERS VIEW ══ -->
+    <div class="page-view" id="view-users">
+
+      <div class="page-header">
+        <div>
+          <div class="page-title">UTILISATEURS</div>
+          <div class="page-sub">Gestion des comptes utilisateurs</div>
+        </div>
+        <div class="header-actions">
+          <div class="search-wrap-inner">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="userSearch" placeholder="Rechercher..." oninput="filterUsers()" />
+          </div>
+          <button class="refresh-btn" onclick="loadUsers()">🔄</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            👥 Tous les utilisateurs
+            <span class="panel-badge" id="usersCount">—</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Utilisateur</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Inscrit le</th>
+                <th>Dernière connexion</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="6"><div class="loading"><div class="spin"></div>Chargement...</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ LOGS VIEW ══ -->
+    <div class="page-view" id="view-logs">
+
+      <div class="page-header">
+        <div>
+          <div class="page-title">JOURNAL D'ACTIVITÉ</div>
+          <div class="page-sub">Historique des connexions et inscriptions</div>
+        </div>
+        <div class="header-actions">
+          <div class="search-wrap-inner">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="logSearch" placeholder="Filtrer..." oninput="filterLogs()" />
+          </div>
+          <button class="refresh-btn" onclick="loadLogs()">🔄</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            📋 Tous les événements
+            <span class="panel-badge" id="logsCount">—</span>
+          </div>
+        </div>
+        <div id="logsBody">
+          <div class="loading"><div class="spin"></div>Chargement...</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══ SECURITY VIEW ══ -->
+    <div class="page-view" id="view-security">
+
+      <div class="page-header">
+        <div>
+          <div class="page-title">🛡️ JOURNAL SÉCURITÉ</div>
+          <div class="page-sub">Tentatives d'injection et requêtes malveillantes bloquées</div>
+        </div>
+        <div class="header-actions">
+          <button class="refresh-btn" onclick="loadSecurity()">🔄</button>
+        </div>
+      </div>
+
+      <!-- Security stats -->
+      <div class="stats-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:20px">
+        <div class="stat-card pink">
+          <div class="stat-icon">💉</div>
+          <div class="stat-value" id="secInjCount">—</div>
+          <div class="stat-label">Prompt injections bloquées</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">☠️</div>
+          <div class="stat-value" id="secMalCount">—</div>
+          <div class="stat-label">Requêtes malveillantes</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            🚨 Attaques détectées
+            <span class="panel-badge" id="secTotal">—</span>
+          </div>
+          <div class="search-wrap-inner">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="secSearch" placeholder="Filtrer..." oninput="filterSecurity()" />
+          </div>
+        </div>
+        <div id="securityBody">
+          <div class="loading"><div class="spin"></div>Chargement...</div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// AUTH CHECK
+// ═══════════════════════════════════════════════════
+const token = localStorage.getItem('klyzora_token');
+if (!token) window.location.href = 'login.html';
+
+document.getElementById('sbUsername').textContent = localStorage.getItem('klyzora_username') || 'admin';
+
+// Verify admin on load
+(async () => {
+  try {
+    const r = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + token } });
+    if (!r.ok) { window.location.href = 'login.html'; return; }
+    const d = await r.json();
+    if (!d.isAdmin) { window.location.href = 'index.html'; return; }
+  } catch {
+    window.location.href = 'login.html';
+  }
+})();
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let allUsers = [];
+let allLogs  = [];
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function showView(name) {
+  document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+
+  const items = { dashboard: 0, users: 1, logs: 2, security: 3 };
+  document.querySelectorAll('.sb-item')[items[name]]?.classList.add('active');
+
+  // Sync mobile tab bar
+  document.querySelectorAll('.mob-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.mob-tab[data-view="${name}"]`)?.classList.add('active');
+
+  if (name === 'users')    loadUsers();
+  if (name === 'logs')     loadLogs();
+  if (name === 'security') loadSecurity();
+}
+
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════════════
+// DATA LOADING
+// ═══════════════════════════════════════════════════
+async function loadAll() {
+  await Promise.all([loadUsers(), loadLogs(), loadSecurity()]);
+  renderDashboard();
+}
+
+// ── Security logs ──
+let allSecLogs = [];
+
+async function loadSecurity() {
+  try {
+    const r = await fetch('/api/admin/security', { headers: { Authorization: 'Bearer ' + token } });
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    allSecLogs = d.logs || [];
+    renderSecurityLogs(allSecLogs);
+    document.getElementById('sbSecCount').textContent = allSecLogs.length;
+    document.getElementById('secTotal').textContent   = allSecLogs.length;
+    document.getElementById('secInjCount').textContent = allSecLogs.filter(l => l.type === 'PROMPT_INJECTION').length;
+    document.getElementById('secMalCount').textContent = allSecLogs.filter(l => l.type === 'MALICIOUS_REQUEST').length;
+  } catch {
+    document.getElementById('securityBody').innerHTML = '<div class="empty-state"><div class="empty-icon">🛡️</div><p>Aucune menace détectée</p></div>';
+    ['sbSecCount','secTotal','secInjCount','secMalCount'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '0'; });
+  }
+}
+
+function renderSecurityLogs(logs) {
+  const container = document.getElementById('securityBody');
+  if (!logs || logs.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div><p>Aucune menace détectée — système propre</p></div>';
+    return;
+  }
+
+  container.innerHTML = logs.map(l => {
+    const isInj = l.type === 'PROMPT_INJECTION';
+    const color = isInj ? 'var(--accent3)' : 'var(--accent2)';
+    const icon  = isInj ? '💉' : '☠️';
+    const label = isInj ? 'Prompt Injection' : 'Requête Malveillante';
+    return `
+      <div class="log-entry">
+        <div class="log-dot-wrap"><div class="log-dot" style="background:${color};color:${color}"></div></div>
+        <div class="log-info">
+          <div class="log-line1">${icon} <strong style="color:${color}">${label}</strong> — User: <strong>${esc(l.userId || 'anon')}</strong></div>
+          <div class="log-line2" style="color:var(--muted);font-size:.76rem;margin-top:3px;font-style:italic">"${esc(l.message)}"</div>
+          <div class="log-line2">IP: ${esc(l.ip || '?')}</div>
+        </div>
+        <div class="log-time">${fmtDate(l.timestamp)}</div>
+      </div>`;
+  }).join('');
+}
+
+function filterSecurity() {
+  const q = document.getElementById('secSearch').value.toLowerCase();
+  renderSecurityLogs(allSecLogs.filter(l =>
+    (l.userId || '').toLowerCase().includes(q) ||
+    (l.message || '').toLowerCase().includes(q) ||
+    (l.type || '').toLowerCase().includes(q) ||
+    (l.ip || '').includes(q)
+  ));
+}
+
+async function loadUsers() {
+  try {
+    const r = await fetch('/api/admin/users', { headers: { Authorization: 'Bearer ' + token } });
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    allUsers = d.users || [];
+    renderUsers(allUsers);
+    document.getElementById('sbUserCount').textContent  = allUsers.length;
+    document.getElementById('usersCount').textContent   = allUsers.length;
+    document.getElementById('statTotal').textContent    = allUsers.length;
+    document.getElementById('recentCount').textContent  = Math.min(allUsers.length, 5);
+    renderRecentUsers();
+  } catch {
+    document.getElementById('usersTableBody').innerHTML =
+      '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">⚠️</div><p>Erreur de chargement</p></div></td></tr>';
+  }
+}
+
+async function loadLogs() {
+  try {
+    const r = await fetch('/api/admin/logs', { headers: { Authorization: 'Bearer ' + token } });
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    allLogs = d.logs || [];
+    renderLogs(allLogs);
+    document.getElementById('sbLogCount').textContent    = allLogs.length;
+    document.getElementById('logsCount').textContent     = allLogs.length;
+    document.getElementById('recentLogCount').textContent = Math.min(allLogs.length, 8);
+    computeStats();
+    renderRecentLogs();
+  } catch {
+    document.getElementById('logsBody').innerHTML =
+      '<div class="empty-state"><div class="empty-icon">⚠️</div><p>Erreur de chargement</p></div>';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// STATS
+// ═══════════════════════════════════════════════════
+function computeStats() {
+  const today = new Date().toISOString().slice(0, 10);
+  let logins  = 0, newUsers = 0, failed = 0;
+
+  allLogs.forEach(l => {
+    const d = l.timestamp?.slice(0, 10);
+    if (d === today) {
+      if (l.type === 'login')        logins++;
+      if (l.type === 'register')     newUsers++;
+      if (l.type === 'login_failed') failed++;
+    }
+  });
+
+  document.getElementById('statLoginToday').textContent = logins;
+  document.getElementById('statNewToday').textContent   = newUsers;
+  document.getElementById('statFailed').textContent     = failed;
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER USERS TABLE
+// ═══════════════════════════════════════════════════
+function renderUsers(users) {
+  const tbody = document.getElementById('usersTableBody');
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">👥</div><p>Aucun utilisateur inscrit</p></div></td></tr>';
+    return;
+  }
+
+  const planBadge = { free: '🆓 Free', pro: '⚡ Pro', admin: '👑 Admin' };
+  const planColor = { free: 'user', pro: 'pro', admin: 'admin' };
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td>
+        <div class="user-cell">
+          <div class="user-avatar" style="background:${u.avatarColor||'#6c63ff'}">${u.username.slice(0,2).toUpperCase()}</div>
+          <div>
+            <div class="user-name">${esc(u.username)}</div>
+            <div class="user-id">#${u.id}</div>
+          </div>
+        </div>
+      </td>
+      <td class="date-cell">${esc(u.email)}</td>
+      <td>
+        <span class="badge ${planColor[u.plan||'free']||'user'}">
+          ${planBadge[u.plan||'free']||'🆓 Free'}
+        </span>
+        ${u.isAdmin ? '<span class="badge admin" style="margin-left:4px">👑 Admin</span>' : ''}
+      </td>
+      <td class="date-cell">${fmtDate(u.createdAt)}</td>
+      <td>${u.lastLogin
+        ? `<span class="date-cell">${fmtDate(u.lastLogin)}</span>`
+        : '<span class="never-cell">Jamais connecté</span>'}</td>
+      <td style="white-space:nowrap">
+        ${!u.isAdmin ? `<button class="tbl-btn promote" onclick="promoteUser('${u.id}', '${esc(u.username)}')">⬆ Admin</button>` : ''}
+        ${(u.plan||'free')==='free' ? `<button class="tbl-btn promote" style="background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:#f59e0b" onclick="setPlan('${u.id}','pro','${esc(u.username)}')">⚡ Pro</button>` : ''}
+        ${(u.plan||'free')==='pro'  ? `<button class="tbl-btn" style="background:rgba(100,116,139,.1);border:1px solid rgba(100,116,139,.3);color:#94a3b8;border-radius:6px;padding:5px 10px;font-size:.78rem;cursor:pointer" onclick="setPlan('${u.id}','free','${esc(u.username)}')">↓ Free</button>` : ''}
+        ${!u.isAdmin ? `<button class="tbl-btn delete" onclick="deleteUser('${u.id}', '${esc(u.username)}')">🗑</button>` : '<span style="color:var(--muted);font-size:.75rem">—</span>'}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderRecentUsers() {
+  const container = document.getElementById('recentUsersBody');
+  const recent    = [...allUsers].reverse().slice(0, 5);
+
+  if (recent.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">👥</div><p>Aucun utilisateur</p></div>';
+    return;
+  }
+
+  const tbody = recent.map(u => `
+    <tr>
+      <td>
+        <div class="user-cell">
+          <div class="user-avatar">${u.username.slice(0,2).toUpperCase()}</div>
+          <div>
+            <div class="user-name">${esc(u.username)}</div>
+            <div class="user-id">${esc(u.email)}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="badge ${u.isAdmin ? 'admin' : 'user'}">${u.isAdmin ? '👑 Admin' : '👤 User'}</span></td>
+      <td class="date-cell">${fmtDate(u.createdAt)}</td>
+      <td>${u.lastLogin ? `<span class="date-cell">${fmtDate(u.lastLogin)}</span>` : '<span class="never-cell">Jamais</span>'}</td>
+    </tr>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Utilisateur</th><th>Rôle</th><th>Inscrit</th><th>Dernière connexion</th></tr></thead>
+        <tbody>${tbody}</tbody>
+      </table>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER LOGS
+// ═══════════════════════════════════════════════════
+function logTypeLabel(type) {
+  switch(type) {
+    case 'register':     return { dot: 'register', icon: '🆕', label: 'Inscription' };
+    case 'login':        return { dot: 'login',    icon: '🔑', label: 'Connexion' };
+    case 'login_failed': return { dot: 'failed',   icon: '⚠️', label: 'Échec connexion' };
+    case 'user_deleted': return { dot: 'other',    icon: '🗑',  label: 'Suppression' };
+    default:             return { dot: 'other',    icon: '📋',  label: type };
+  }
+}
+
+function renderLogs(logs) {
+  const container = document.getElementById('logsBody');
+  if (logs.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>Aucune activité enregistrée</p></div>';
+    return;
+  }
+
+  container.innerHTML = logs.map(l => {
+    const { dot, icon, label } = logTypeLabel(l.type);
+    const detail = l.email ? ` — ${esc(l.email)}` : (l.ip && l.ip !== 'unknown' ? ` — IP: ${esc(l.ip.slice(0,20))}` : '');
+    return `
+      <div class="log-entry">
+        <div class="log-dot-wrap"><div class="log-dot ${dot}"></div></div>
+        <div class="log-info">
+          <div class="log-line1">${icon} <strong>${esc(l.username || '?')}</strong> — ${label}${detail}</div>
+          <div class="log-line2">${l.type === 'login_failed' ? '❌ Identifiants invalides' : (l.userId ? `ID: ${l.userId}` : '')}</div>
+        </div>
+        <div class="log-time">${fmtDate(l.timestamp)}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderRecentLogs() {
+  const container = document.getElementById('recentLogsBody');
+  const recent    = allLogs.slice(0, 8);
+  if (recent.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>Aucune activité</p></div>';
+    return;
+  }
+
+  container.innerHTML = recent.map(l => {
+    const { dot, icon, label } = logTypeLabel(l.type);
+    return `
+      <div class="log-entry">
+        <div class="log-dot-wrap"><div class="log-dot ${dot}"></div></div>
+        <div class="log-info">
+          <div class="log-line1">${icon} <strong>${esc(l.username || '?')}</strong> — ${label}</div>
+          <div class="log-line2">${l.ip && l.ip !== 'unknown' ? `IP: ${l.ip.slice(0,30)}` : ''}</div>
+        </div>
+        <div class="log-time">${fmtDate(l.timestamp)}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderDashboard() {
+  renderRecentUsers();
+  renderRecentLogs();
+  computeStats();
+}
+
+// ═══════════════════════════════════════════════════
+// SEARCH / FILTER
+// ═══════════════════════════════════════════════════
+function filterUsers() {
+  const q = document.getElementById('userSearch').value.toLowerCase();
+  renderUsers(allUsers.filter(u =>
+    u.username.toLowerCase().includes(q) ||
+    u.email.toLowerCase().includes(q) ||
+    u.id.toLowerCase().includes(q)
+  ));
+}
+
+function filterLogs() {
+  const q = document.getElementById('logSearch').value.toLowerCase();
+  renderLogs(allLogs.filter(l =>
+    (l.username || '').toLowerCase().includes(q) ||
+    (l.type || '').toLowerCase().includes(q) ||
+    (l.email || '').toLowerCase().includes(q) ||
+    (l.ip || '').includes(q)
+  ));
+}
+
+// ═══════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════
+async function deleteUser(id, username) {
+  if (!confirm(`Supprimer l'utilisateur "${username}"?\nCette action est irréversible.`)) return;
+  try {
+    const r = await fetch(`/api/admin/users/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: 'Bearer ' + token },
+    });
+    if (!r.ok) { const d = await r.json(); throw new Error(d.error); }
+    showToast(`✅ "${username}" supprimé`);
+    loadUsers();
+  } catch(e) {
+    showToast(`⚠️ ${e.message}`, 'error');
+  }
+}
+
+async function promoteUser(id, username) {
+  if (!confirm(`Promouvoir "${username}" en Admin?\nIl aura accès au tableau de bord admin.`)) return;
+  try {
+    const r = await fetch(`/api/admin/users/${id}/promote`, {
+      method: 'PATCH',
+      headers: { Authorization: 'Bearer ' + token },
+    });
+    if (!r.ok) throw new Error();
+    showToast(`✅ "${username}" promu Admin`);
+    loadUsers();
+  } catch {
+    showToast('⚠️ Erreur de promotion', 'error');
+  }
+}
+
+async function setPlan(id, plan, username) {
+  const label = { free: 'Free', pro: 'Pro ⚡', admin: 'Admin 👑' }[plan] || plan;
+  if (!confirm(`Set "${username}" plan to ${label}?`)) return;
+  try {
+    const r = await fetch(`/api/admin/users/${id}/plan`, {
+      method: 'PATCH',
+      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan }),
+    });
+    if (!r.ok) throw new Error();
+    showToast(`✅ "${username}" → ${label}`);
+    loadUsers();
+  } catch {
+    showToast('⚠️ Plan update failed', 'error');
+  }
+}
+
+async function doLogout() {
+  try {
+    await fetch('/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+  } finally {
+    localStorage.removeItem('klyzora_token');
+    localStorage.removeItem('klyzora_username');
+    localStorage.removeItem('klyzora_isAdmin');
+    window.location.href = 'login.html';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric' })
+    + ' ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+}
+
+// ── Init ──
+loadAll();
+</script>
+</body>
+</html>

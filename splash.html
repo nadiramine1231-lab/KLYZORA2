@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLYZORA STUDIO</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:#000;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 24px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Ambient glow */
+body::before{
+  content:'';
+  position:fixed;
+  top:20%;left:50%;
+  transform:translateX(-50%);
+  width:700px;height:400px;
+  background:radial-gradient(ellipse,rgba(123,47,255,.18) 0%,rgba(0,212,255,.08) 50%,transparent 70%);
+  pointer-events:none;
+}
+
+/* Logo */
+.logo-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  margin-bottom:40px;
+  animation:fadeDown .8s ease both;
+}
+.logo-img{
+  width:80px;height:80px;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(123,47,255,.5),0 0 80px rgba(0,212,255,.2);
+  animation:glow 3s ease-in-out infinite;
+}
+.logo-img img{width:100%;height:100%;object-fit:cover}
+.logo-name{
+  font-family:'Inter',sans-serif;
+  font-size:17px;font-weight:600;
+  color:rgba(255,255,255,.7);
+  letter-spacing:2px;
+}
+.logo-name strong{color:#fff;font-weight:800}
+
+/* Main headline */
+.headline{
+  font-family:'Inter',sans-serif;
+  font-size:clamp(48px,9vw,100px);
+  font-weight:900;
+  line-height:1.0;
+  letter-spacing:-3px;
+  margin-bottom:24px;
+  animation:fadeUp .9s .1s ease both;
+}
+.headline .plain{color:#fff}
+.headline .grad{
+  background:linear-gradient(135deg,#a855f7,#7b2fff,#00d4ff);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* Sub */
+.sub{
+  font-size:clamp(15px,2vw,18px);
+  color:rgba(255,255,255,.45);
+  max-width:480px;
+  line-height:1.7;
+  margin-bottom:44px;
+  font-weight:400;
+  animation:fadeUp .9s .2s ease both;
+}
+
+/* Services chips */
+.chips{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:44px;
+  animation:fadeUp .9s .3s ease both;
+}
+.chip{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50px;
+  padding:8px 18px;
+  font-size:13px;font-weight:500;
+  color:rgba(255,255,255,.7);
+  transition:.2s;
+}
+.chip:hover{border-color:rgba(123,47,255,.5);color:#fff}
+
+/* Coming soon badge */
+.coming-soon{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,rgba(123,47,255,.15),rgba(0,212,255,.08));
+  border:1px solid rgba(123,47,255,.45);
+  border-radius:50px;
+  padding:11px 26px;
+  font-size:13px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:#fff;
+  margin-bottom:20px;
+  animation:fadeUp .9s .35s ease both;
+  box-shadow:0 0 20px rgba(123,47,255,.25),0 0 40px rgba(0,212,255,.1);
+}
+.coming-soon .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(135deg,#a855f7,#00d4ff);
+  box-shadow:0 0 10px #a855f7,0 0 20px rgba(0,212,255,.4);
+  animation:blink 1.5s infinite;
+  flex-shrink:0;
+}
+
+/* CTA */
+.cta-wrap{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .9s .45s ease both;
+}
+.btn-enter{
+  background:linear-gradient(135deg,#7b2fff,#a855f7);
+  color:#fff;
+  border:none;
+  padding:16px 40px;
+  border-radius:50px;
+  font-size:16px;font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all .25s;
+  box-shadow:0 0 30px rgba(123,47,255,.4);
+}
+.btn-enter:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(123,47,255,.6)}
+.btn-landing{
+  background:transparent;
+  color:rgba(255,255,255,.5);
+  border:1px solid rgba(255,255,255,.12);
+  padding:16px 32px;
+  border-radius:50px;
+  font-size:15px;font-weight:500;
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .25s;
+}
+.btn-landing:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 40px rgba(123,47,255,.5),0 0 80px rgba(0,212,255,.2)}50%{box-shadow:0 0 60px rgba(123,47,255,.8),0 0 120px rgba(0,212,255,.35)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ════ RESPONSIVE ════ */
+html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:480px){
+  body{padding:28px 18px}
+  .logo-img{width:66px;height:66px;border-radius:18px}
+  .logo-name{font-size:14px}
+  .logo-wrap{margin-bottom:28px}
+  .chips{gap:7px;margin-bottom:28px}
+  .chip{font-size:12px;padding:6px 14px}
+.cta-wrap{flex-direction:column;align-items:stretch;width:100%}
+  .btn-enter{justify-content:center;padding:14px 24px;font-size:15px}
+  .btn-landing{text-align:center;padding:12px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- Logo -->
+<div class="logo-wrap">
+  <div class="logo-img"><img src="logokly.png" alt="KLYZORA STUDIO"></div>
+  <div class="logo-name"><strong>KLYZORA</strong> Studio</div>
+</div>
+
+<!-- Headline -->
+<h1 class="headline">
+  <span class="plain">Anyone Can Do </span><span class="grad">Anything</span>
+</h1>
+
+<!-- Sub -->
+<p class="sub">
+  The most advanced Moroccan AI — Chat, Build, Trade, Create images & videos.
+  Just describe what you want. No limits.
+</p>
+
+<!-- Services -->
+<div class="chips">
+  <div class="chip">💬 Chat</div>
+  <div class="chip">🏗️ Build</div>
+  <div class="chip">📈 Trading</div>
+  <div class="chip">🎨 Images</div>
+  <div class="chip">🎬 Videos</div>
+  <div class="chip">📣 Ads</div>
+  <div class="chip">⚙️ Automation</div>
+</div>
+
+<!-- Coming soon -->
+<div class="coming-soon">
+  <div class="dot"></div>
+  Coming Soon
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <a href="/landing" class="btn-enter">
+    ⚡ Continue
+  </a>
+</div>
+
+</body>
+</html>

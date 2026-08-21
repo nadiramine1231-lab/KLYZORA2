@@ -1,0 +1,269 @@
+✅  KLYZORA ONLINE (GenSpark + OpenRouter fallback + Groq fallback)
+[Index] 183 conversations indexed
+
+🚀 KLYZORA.AI v3.0 — Spawning 4 workers (8 CPUs)
+✅  KLYZORA ONLINE (GenSpark + OpenRouter fallback + Groq fallback)
+✅  KLYZORA ONLINE (GenSpark + OpenRouter fallback + Groq fallback)
+✅  KLYZORA ONLINE (GenSpark + OpenRouter fallback + Groq fallback)
+✅  KLYZORA ONLINE (GenSpark + OpenRouter fallback + Groq fallback)
+[Index] 183 conversations indexed
+   Worker 34612 ready — http://localhost:3000
+   🌍 Darija · English · Français · العربية
+   ⚡ Streaming · 🧠 Smart Routing · 💾 Persistent Memory
+   ✨ GenSpark Pro Max — Chatbot · Trading · Build · Ads
+[Index] 183 conversations indexed
+   Worker 28180 ready — http://localhost:3000
+   🌍 Darija · English · Français · العربية
+   ⚡ Streaming · 🧠 Smart Routing · 💾 Persistent Memory
+   ✨ GenSpark Pro Max — Chatbot · Trading · Build · Ads
+[Index] 183 conversations indexed
+[Index] 183 conversations indexed
+   Worker 35444 ready — http://localhost:3000
+   🌍 Darija · English · Français · العربية
+   ⚡ Streaming · 🧠 Smart Routing · 💾 Persistent Memory
+   ✨ GenSpark Pro Max — Chatbot · Trading · Build · Ads
+   Worker 18956 ready — http://localhost:3000
+   🌍 Darija · English · Français · العربية
+   ⚡ Streaming · 🧠 Smart Routing · 💾 Persistent Memory
+   ✨ GenSpark Pro Max — Chatbot · Trading · Build · Ads
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Auto] 4 workflows loaded
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on a white marble surface, studio backgr…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on a white marble surface, studio background, soft…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 402: {
+  "id": "ogpCQYA-2kFHot-9f2dba759e35c84f-SEA",
+  "error": {
+    "message": "Credit limit exceeded, please [add credits — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 55286 bytes
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on a white marble surface, studio backgr…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on a white marble surface, studio background, soft…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 401: {
+  "id": "ogpK5Zz-2kFHot-9f2dda3e8e37547f-YVR",
+  "error": {
+    "message": "Invalid API key provided. You can find you — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 50568 bytes
+[Imagine] Ratio: "1:1" (1088x1088) Style: "realistic"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:realistic | Ratio:1:1 (1088x1088) | Prompt: Grey domestic cat with fluffy fur, sitting on a wooden floor, soft natural light…
+[GenSpark] Trying image generation — Grey domestic cat with fluffy fur, sitting on a wooden floor, soft natural light from a no…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 402: {
+  "id": "ogpKWB7-2kFHot-9f2ddc4429ec1d81-SEA",
+  "error": {
+    "message": "Credit limit exceeded, please [add credits — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1088x1088…
+[Pollinations] ✅ 61130 bytes
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on a white marble surface, studio backgr…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on a white marble surface, studio background, soft…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 401: {
+  "id": "ogpL3EJ-2kFHot-9f2dded11ad81a5e-SEA",
+  "error": {
+    "message": "Invalid API key provided. You can find you — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 45473 bytes
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on white marble surface, studio with sof…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on white marble surface, studio with softbox light…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 402: {
+  "id": "ogpLztr-2kFHot-9f2de3633cbb2115-SEA",
+  "error": {
+    "message": "Credit limit exceeded, please [add credits — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 55227 bytes
+[AI] Groq → llama-3.3-70b-versatile
+[AI] Groq → llama-3.3-70b-versatile
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with sleek glass and gold accents on a white marble surfac…
+[GenSpark] Trying image generation — Luxury perfume bottle with sleek glass and gold accents on a white marble surface, studio …
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 401: {
+  "id": "ogpNFFb-2kFHot-9f2de954b9c94329-SEA",
+  "error": {
+    "message": "Invalid API key provided. You can find you — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 46590 bytes
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on white marble surface, studio backgrou…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on white marble surface, studio background, softbo…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 402: {
+  "id": "ogpNNRf-2kFHot-9f2de9eb6ec3e1fc-SEA",
+  "error": {
+    "message": "Credit limit exceeded, please [add credits — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 54900 bytes
+[Imagine] Ratio: "1:1" (1280x1280) Style: "nano-banana"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:nano-banana | Ratio:1:1 (1280x1280) | Prompt: Slim woman in athletic wear outdoors under warm sunlight from the side with a wi…
+[GenSpark] Trying image generation — Slim woman in athletic wear outdoors under warm sunlight from the side with a wide-angle l…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Gemini] Trying Imagen 3 — Slim woman in athletic wear outdoors under warm sunlight from the side with a wide-angle l…
+[Gemini] ❌ Failed: IMAGEN3_NEG is not defined — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 401: {
+  "id": "ogrrWiY-2kFHot-9f30988a9e5a4b90-SEA",
+  "error": {
+    "message": "Invalid API key provided. You can find you — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1280x1280…
+[Pollinations] ✅ 45805 bytes
+[Imagine] Ratio: "1:1" (1280x1280) Style: "nano-banana"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:nano-banana | Ratio:1:1 (1280x1280) | Prompt: Slim woman in a yellow sundress outdoor garden soft natural light from above 50m…
+[GenSpark] Trying image generation — Slim woman in a yellow sundress outdoor garden soft natural light from above 50mm lens wid…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Gemini] Trying Imagen 3 — Slim woman in a yellow sundress outdoor garden soft natural light from above 50mm lens wid…
+[Gemini] ❌ Failed: IMAGEN3_NEG is not defined — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 402: {
+  "id": "ogrrZNq-2kFHot-9f3098c2b9c54aaf-SEA",
+  "error": {
+    "message": "Credit limit exceeded, please [add credits — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1280x1280…
+[Pollinations] ✅ 56370 bytes
+[AI] Groq → llama-3.3-70b-versatile
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on white marble studio table softbox lig…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on white marble studio table softbox lighting from…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 401: {
+  "id": "ogrue6A-2kFHot-9f30a76f7e7fe3b0-YVR",
+  "error": {
+    "message": "Invalid API key provided. You can find you — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 53428 bytes
+[Imagine] Ratio: "9:16" (1024x1792) Style: "fashion"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:fashion | Ratio:9:16 (1024x1792) | Prompt: Moroccan woman in vibrant kaftan Sahara dunes warm golden light from the west 50…
+[GenSpark] Trying image generation — Moroccan woman in vibrant kaftan Sahara dunes warm golden light from the west 50mm lens wi…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 402: {
+  "id": "ogruyiu-2kFHot-9f30a90cdfa218a2-SEA",
+  "error": {
+    "message": "Credit limit exceeded, please [add credits — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 56143 bytes
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on white marble countertop, softbox stud…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on white marble countertop, softbox studio lightin…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 401: {
+  "id": "ogrvuZe-2kFHot-9f30ad788974c6ea-YVR",
+  "error": {
+    "message": "Invalid API key provided. You can find you — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 56421 bytes
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury perfume bottle with gold accents on white marble table softbox lighting f…
+[GenSpark] Trying image generation — Luxury perfume bottle with gold accents on white marble table softbox lighting from above …
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 402: {
+  "id": "ogrwgGh-2kFHot-9f30b124cf433f1d-SEA",
+  "error": {
+    "message": "Credit limit exceeded, please [add credits — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 50692 bytes
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Ratio: "9:16" (1024x1792) Style: "product"
+[AI] Groq → llama-3.3-70b-versatile
+[Imagine] Style:product | Ratio:9:16 (1024x1792) | Prompt: Luxury water bottle Sidi Ali with crystal clear plastic and water droplets on a …
+[GenSpark] Trying image generation — Luxury water bottle Sidi Ali with crystal clear plastic and water droplets on a natural wo…
+[GenSpark] ❌ Image failed: No image URL from GenSpark — falling back
+[Together] Generating with FLUX.1-schnell-Free…
+[Together] Failed: Together 401: {
+  "id": "ogs21Xm-2kFHot-9f30c5c7399faa28-YVR",
+  "error": {
+    "message": "Invalid API key provided. You can find you — falling back
+[HF] failed, falling back to Pollinations: All HF endpoints failed
+[Pollinations] Fetching 1024x1792…
+[Pollinations] ✅ 71302 bytes
+[AI] Groq → llama-3.3-70b-versatile
+[AI] Groq → llama-3.3-70b-versatile
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AUTO] GET workflows hit
+[AI] Groq → llama-3.3-70b-versatile
+[AUTO] GET workflows hit

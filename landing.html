@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLYZORA STUDIO — Next-Gen Moroccan AI</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon32.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#16161f;
+  --surface:rgba(255,255,255,.04);
+  --border:rgba(255,255,255,.08);
+  --border2:rgba(255,255,255,.12);
+  --text1:#ffffff;
+  --text2:#b0b0c0;
+  --text3:#666680;
+  --accent:#00d4ff;
+  --accent2:#7b2fff;
+  --gradient:linear-gradient(135deg,#00d4ff,#7b2fff);
+  --glow1:rgba(0,212,255,.15);
+  --glow2:rgba(123,47,255,.1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text1);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 6%;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{width:34px;height:34px;object-fit:cover;border-radius:9px}
+.nav-logo-text{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--gradient);color:#fff;padding:10px 22px;border-radius:50px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;box-shadow:0 0 20px var(--glow1)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 24px var(--glow1)}
+@media(max-width:640px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6% 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-glow1{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,var(--glow1) 0%,var(--glow2) 40%,transparent 70%)}
+.hero-glow2{position:absolute;bottom:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(123,47,255,.08),transparent 70%)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:50px;padding:7px 18px;font-size:13px;color:var(--text2);margin-bottom:20px;backdrop-filter:blur(10px)}
+.hero-badge span{width:7px;height:7px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite;box-shadow:0 0 6px #22c55e}
+.free-badge{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border2);border-radius:50px;padding:8px 20px;font-size:13px;margin-bottom:32px;color:var(--text2)}
+.free-badge strong{color:#fff}
+.free-badge .tag{background:var(--gradient);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px}
+.hero-logo{width:100px;height:100px;margin:0 auto 32px;border-radius:24px;overflow:hidden;box-shadow:0 0 60px var(--glow1),0 0 120px var(--glow2);animation:logoFloat 4s ease-in-out infinite}
+.hero-logo img{width:100%;height:100%;object-fit:cover}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(38px,6.5vw,76px);font-weight:900;line-height:1.05;letter-spacing:-1px;margin-bottom:10px}
+h1 .grad{background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--text2);max-width:580px;margin:20px auto 44px;line-height:1.7}
+.hero-cta-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gradient);color:#fff;padding:16px 38px;border-radius:50px;font-size:16px;font-weight:700;text-decoration:none;transition:all .25s;box-shadow:0 0 30px var(--glow1);display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 40px var(--glow1)}
+.btn-secondary{background:var(--surface);color:#fff;padding:16px 38px;border-radius:50px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--border2);transition:all .25s;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(10px)}
+.btn-secondary:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text3);font-size:12px}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--border2),transparent);position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;top:0;width:100%;height:50%;background:var(--accent);animation:scrollAnim 1.5s infinite}
+
+/* STATS */
+.stats{padding:64px 6%;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;text-align:center}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:clamp(28px,4vw,46px);font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:14px;color:var(--text3);margin-top:6px}
+
+/* SECTION */
+.section-label{text-align:center;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
+.section-title{text-align:center;font-size:clamp(26px,4vw,42px);font-weight:700;color:#fff;margin-bottom:14px;line-height:1.2}
+.section-sub{text-align:center;font-size:15px;color:var(--text2);max-width:520px;margin:0 auto;line-height:1.7}
+
+/* FEATURES */
+.features{padding:100px 6%;background:var(--bg)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1100px;margin:60px auto 0}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;transition:all .3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;inset:0;background:var(--gradient);opacity:0;transition:.3s;border-radius:20px}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,212,255,.1)}
+.feature-card:hover::before{opacity:.04}
+.feature-icon{font-size:28px;margin-bottom:16px;position:relative}
+.feature-card h3{font-size:17px;font-weight:700;color:#fff;margin-bottom:10px;position:relative}
+.feature-card p{font-size:14px;color:var(--text2);line-height:1.6;position:relative}
+.feature-tag{display:inline-block;background:rgba(0,212,255,.1);color:var(--accent);font-size:11px;font-weight:600;padding:4px 10px;border-radius:50px;margin-top:14px;letter-spacing:.5px;border:1px solid rgba(0,212,255,.2);position:relative}
+
+/* HOW */
+.how{padding:100px 6%;background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;max-width:900px;margin:60px auto 0}
+.step{text-align:center;padding:28px 20px;background:var(--surface);border:1px solid var(--border);border-radius:20px;transition:.3s}
+.step:hover{border-color:var(--border2);transform:translateY(-2px)}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;margin:0 auto 18px;font-family:'Orbitron',sans-serif;box-shadow:0 0 20px var(--glow1)}
+.step h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:8px}
+.step p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* LANGUAGES */
+.langs{padding:80px 6%;background:var(--bg);text-align:center}
+.langs-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.lang-chip{background:var(--surface);border:1px solid var(--border);border-radius:50px;padding:12px 22px;font-size:14px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:8px;transition:all .2s}
+.lang-chip:hover{border-color:var(--accent);color:#fff;box-shadow:0 0 16px var(--glow1)}
+
+/* CAPS */
+.caps{padding:100px 6%;background:var(--bg2)}
+.caps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-width:960px;margin:56px auto 0}
+.cap-item{border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;background:var(--surface);transition:.2s}
+.cap-item:hover{border-color:var(--accent);box-shadow:0 4px 20px var(--glow1);transform:translateY(-2px)}
+.cap-emoji{font-size:28px;margin-bottom:10px}
+.cap-item h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:5px}
+.cap-item p{font-size:12px;color:var(--text3);line-height:1.5}
+
+/* PRICING */
+.pricing{padding:100px 6%;background:var(--bg);text-align:center}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:760px;margin:60px auto 0}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:36px 30px;text-align:left;position:relative;transition:.3s}
+.price-card.popular{border-color:var(--accent);box-shadow:0 0 40px var(--glow1),0 0 80px var(--glow2)}
+.price-card:hover{transform:translateY(-4px)}
+.price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gradient);color:#fff;font-size:11px;font-weight:700;padding:5px 16px;border-radius:50px;white-space:nowrap}
+.price-tier{font-size:12px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.price-amount{font-family:'Orbitron',sans-serif;font-size:48px;font-weight:900;color:#fff;margin-bottom:6px}
+.price-amount sup{font-size:20px;vertical-align:top;margin-top:12px}
+.price-period{font-size:13px;color:var(--text3);margin-bottom:28px}
+.price-features{display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid var(--border);margin-bottom:28px}
+.price-feat{display:flex;align-items:center;gap:10px;font-size:14px}
+.price-feat .check{color:var(--accent);font-size:14px;font-weight:700}
+.price-feat .cross{color:var(--text3);font-size:14px}
+.price-feat span{color:var(--text2)}
+.price-feat.active span{color:#fff}
+.btn-plan{display:block;padding:14px;border-radius:50px;font-size:15px;font-weight:700;text-decoration:none;text-align:center;transition:.25s}
+.btn-plan.free{background:var(--surface);color:#fff;border:1px solid var(--border2)}
+.btn-plan.free:hover{background:rgba(255,255,255,.08)}
+.btn-plan.pro{background:var(--gradient);color:#fff;box-shadow:0 0 24px var(--glow1)}
+.btn-plan.pro:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--glow1)}
+
+/* CTA */
+.cta-section{padding:120px 6%;background:var(--bg2);text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,var(--glow1),var(--glow2),transparent 70%);pointer-events:none}
+.cta-section h2{font-family:'Orbitron',sans-serif;font-size:clamp(26px,4.5vw,50px);font-weight:900;color:#fff;margin-bottom:18px;position:relative}
+.cta-section h2 span{background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cta-section p{font-size:17px;color:var(--text2);margin-bottom:40px;position:relative}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:36px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo img{width:28px;height:28px;object-fit:cover;border-radius:7px}
+.footer-logo span{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:900;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+footer p{font-size:13px;color:var(--text3)}
+
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px #22c55e}50%{opacity:.5;box-shadow:0 0 12px #22c55e}}
+@keyframes scrollAnim{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease forwards;opacity:0}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+
+/* ════ RESPONSIVE — Mobile ════ */
+html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{overflow-x:hidden}
+
+@media(max-width:768px){
+  nav{padding:0 4%;height:56px}
+  .nav-links{display:none}
+  .nav-cta{padding:8px 16px;font-size:13px}
+
+  .hero{padding:90px 5% 60px;min-height:auto}
+  .hero-logo{width:72px;height:72px;margin-bottom:20px;border-radius:18px}
+  h1{font-size:clamp(28px,8vw,48px);letter-spacing:-.5px}
+  .hero-sub{font-size:15px;margin:14px auto 28px}
+  .free-badge{font-size:12px;padding:7px 14px;flex-wrap:wrap;justify-content:center;gap:6px}
+  .hero-cta-group{gap:10px}
+  .btn-primary,.btn-secondary{padding:14px 24px;font-size:14px}
+  .hero-scroll{display:none}
+
+  .stats{padding:40px 5%;gap:24px}
+
+  .features{padding:64px 5%}
+  .features-grid{grid-template-columns:1fr;gap:14px;margin-top:36px}
+  .feature-card{padding:22px 18px}
+  .feature-icon{font-size:24px;margin-bottom:12px}
+  .feature-card h3{font-size:15px}
+  .feature-card p{font-size:13px}
+
+  .how{padding:64px 5%}
+  .steps{grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+  .step{padding:20px 14px}
+  .step-num{width:40px;height:40px;font-size:15px;margin-bottom:12px}
+  .step h3{font-size:14px}
+  .step p{font-size:12px}
+
+  .langs{padding:56px 5%}
+  .langs-grid{gap:8px;margin-top:24px}
+  .lang-chip{padding:9px 16px;font-size:13px}
+
+  .caps{padding:64px 5%}
+  .caps-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:32px}
+  .cap-item{padding:16px 12px}
+  .cap-emoji{font-size:22px;margin-bottom:7px}
+  .cap-item h4{font-size:13px}
+  .cap-item p{font-size:11px}
+
+  .pricing{padding:64px 5%}
+  .pricing-grid{grid-template-columns:1fr;max-width:400px;gap:16px;margin-top:36px}
+  .price-card{padding:28px 22px}
+  .price-amount{font-size:38px}
+
+  .cta-section{padding:80px 5%}
+  .cta-section h2{font-size:clamp(22px,6vw,38px)}
+  .cta-section p{font-size:14px;margin-bottom:28px}
+  .cta-section .btn-primary{padding:15px 28px;font-size:14px}
+
+  footer{padding:24px 5%;flex-direction:column;text-align:center;gap:10px}
+
+  .section-title{font-size:clamp(22px,5vw,32px)}
+  .section-sub{font-size:13px}
+}
+
+@media(max-width:480px){
+  nav{padding:0 4%;height:52px}
+  .nav-logo-text{font-size:13px}
+
+  .hero{padding:76px 4% 48px}
+  .hero-logo{width:60px;height:60px;margin-bottom:16px;border-radius:14px}
+  h1{font-size:clamp(24px,9vw,38px)}
+  .hero-badge{font-size:11px;padding:5px 12px}
+  .free-badge{font-size:11px;padding:6px 12px}
+  .btn-primary,.btn-secondary{padding:12px 20px;font-size:13px;width:100%;justify-content:center}
+  .hero-cta-group{flex-direction:column;align-items:stretch;gap:8px;width:100%}
+
+  .stats{grid-template-columns:repeat(2,1fr);gap:20px;padding:28px 4%}
+  .stat-num{font-size:clamp(24px,6vw,36px)}
+  .stat-label{font-size:12px}
+
+  .steps{grid-template-columns:1fr}
+
+  .caps-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+
+  .section-label{font-size:11px;letter-spacing:2px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="logo.png" alt="KLYZORA STUDIO">
+    <span class="nav-logo-text">KLYZORA STUDIO</span>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="/app" class="nav-cta">Get Started →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+  </div>
+  <div class="hero-badge"><span></span> Live — Available Now</div>
+  <div class="free-badge">🎁 <span><strong>Free Trial</strong> — 30 messages/day, no credit card</span> <span class="tag">FREE</span></div>
+  <div class="hero-logo fade-up"><img src="logo.png" alt="KLYZORA STUDIO"></div>
+  <h1 class="fade-up d1">Meet <span class="grad">KLYZORA STUDIO</span><br>The Moroccan AI</h1>
+  <p class="hero-sub fade-up d2">The first AI that speaks real Moroccan Darija. Built to think, build, analyze and help you with anything — in Darija, Arabic, French or English.</p>
+  <div class="hero-cta-group fade-up d3">
+    <a href="/app" class="btn-primary">🚀 Start for Free</a>
+    <a href="#features" class="btn-secondary">See What It Does ↓</a>
+  </div>
+  <div class="hero-scroll"><span>scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div><div class="stat-num">4+</div><div class="stat-label">Languages supported</div></div>
+  <div><div class="stat-num">8+</div><div class="stat-label">AI tools built-in</div></div>
+  <div><div class="stat-num">∞</div><div class="stat-label">Unlimited on Pro</div></div>
+  <div><div class="stat-num">100%</div><div class="stat-label">Real Moroccan Darija</div></div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">Everything you need, in one AI</h2>
+  <p class="section-sub">From casual conversations to building full products — KLYZORA handles it all</p>
+  <div class="features-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Smart Chat</h3>
+      <p>Talk in Darija, Arabic, French or English — it understands and replies naturally. Deep reasoning, real answers, no fluff.</p>
+      <span class="feature-tag">CHAT</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <h3>Image Generation</h3>
+      <p>Describe any image and get it in seconds — photorealistic, artistic, or digital. Multiple styles and ratios.</p>
+      <span class="feature-tag">IMAGE AI</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🎬</div>
+      <h3>Video Generation</h3>
+      <p>Turn your text or image into a professional AI video. Perfect for content, ads, and presentations.</p>
+      <span class="feature-tag">VIDEO AI</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Trading Analysis</h3>
+      <p>Advanced market analysis — Forex, Crypto, Stocks. Uses ICT & SMC methodology to give you precise trade setups.</p>
+      <span class="feature-tag">TRADING</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🛒</div>
+      <h3>E-Commerce Expert</h3>
+      <p>Dropshipping & e-com expert — finds winning products, builds your store strategy, and optimizes your sales.</p>
+      <span class="feature-tag">E-COM</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🏗️</div>
+      <h3>Website Builder</h3>
+      <p>Tell it your idea — it writes the full website code. HTML, CSS, JavaScript. Production-ready, zero placeholders.</p>
+      <span class="feature-tag">BUILD</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📣</div>
+      <h3>Ad Campaigns</h3>
+      <p>Meta Ads & Google Ads expert — writes ad copy, analyzes performance, and gives you a full ad strategy.</p>
+      <span class="feature-tag">ADS</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">⚙️</div>
+      <h3>Automation</h3>
+      <p>Builds complete n8n & Make.com workflows — automate your work, save time, scale your business intelligently.</p>
+      <span class="feature-tag">AUTO</span>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>Web Search</h3>
+      <p>Searches the internet in real-time and answers with fresh, accurate information — news, prices, live data.</p>
+      <span class="feature-tag">SEARCH</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <p class="section-label">How it works</p>
+  <h2 class="section-title">As easy as WhatsApp</h2>
+  <p class="section-sub">You don't need to be an expert — just talk naturally</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Sign up free</h3>
+      <p>Create your account in seconds — no credit card, no hassle</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Pick a section</h3>
+      <p>Chat, Image, Trading, Build or any tool you need</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Talk in Darija</h3>
+      <p>Type in Darija, Arabic, French or English — your choice</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Get results</h3>
+      <p>Precise answer, full code, image, or analysis — in seconds</p>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="langs">
+  <p class="section-label">Multilingual</p>
+  <h2 class="section-title">Speaks your language</h2>
+  <p class="section-sub">Write in any language — it replies in the same one</p>
+  <div class="langs-grid">
+    <div class="lang-chip">🇲🇦 Moroccan Darija</div>
+    <div class="lang-chip">🌍 Modern Standard Arabic</div>
+    <div class="lang-chip">🇫🇷 Français</div>
+    <div class="lang-chip">🇬🇧 English</div>
+    <div class="lang-chip">🔀 Mixed languages</div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="caps">
+  <p class="section-label">Deep Knowledge</p>
+  <h2 class="section-title">More than a chatbot</h2>
+  <p class="section-sub">KLYZORA knows everything — from business to daily life</p>
+  <div class="caps-grid">
+    <div class="cap-item"><div class="cap-emoji">🧮</div><h4>Mathematics</h4><p>Accurate calculations, no errors</p></div>
+    <div class="cap-item"><div class="cap-emoji">💼</div><h4>Business</h4><p>Strategy, planning, analysis</p></div>
+    <div class="cap-item"><div class="cap-emoji">⚖️</div><h4>Law</h4><p>Moroccan legal information</p></div>
+    <div class="cap-item"><div class="cap-emoji">☪️</div><h4>Islamic Knowledge</h4><p>Fiqh, Seerah, Quran</p></div>
+    <div class="cap-item"><div class="cap-emoji">🏥</div><h4>Health</h4><p>Health tips & fitness</p></div>
+    <div class="cap-item"><div class="cap-emoji">📚</div><h4>Education</h4><p>Explain any topic simply</p></div>
+    <div class="cap-item"><div class="cap-emoji">🍽️</div><h4>Moroccan Cuisine</h4><p>Authentic recipes & tips</p></div>
+    <div class="cap-item"><div class="cap-emoji">✈️</div><h4>Travel</h4><p>Visas, destinations, advice</p></div>
+    <div class="cap-item"><div class="cap-emoji">📄</div><h4>PDF & Files</h4><p>Analyze & summarize documents</p></div>
+    <div class="cap-item"><div class="cap-emoji">🔐</div><h4>Cybersecurity</h4><p>Security & data protection</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <p class="section-label">Pricing</p>
+  <h2 class="section-title">Start free — scale when ready</h2>
+  <p class="section-sub">No credit card required to get started</p>
+  <div class="pricing-grid">
+
+    <div class="price-card">
+      <div class="price-tier">Free</div>
+      <div class="price-amount">0<sup style="font-size:18px;color:var(--text3)">DH</sup></div>
+      <div class="price-period">Forever free · No card needed</div>
+      <div class="price-features">
+        <div class="price-feat active"><span class="check">✓</span><span>30 messages / day</span></div>
+        <div class="price-feat active"><span class="check">✓</span><span>Chat, Image, Trading, Build</span></div>
+        <div class="price-feat active"><span class="check">✓</span><span>Web Search</span></div>
+        <div class="price-feat"><span class="cross">✗</span><span>Unlimited messages</span></div>
+      </div>
+      <a href="/app" class="btn-plan free">Get Started Free</a>
+    </div>
+
+    <div class="price-card popular">
+      <div class="price-badge">⭐ Most Popular</div>
+      <div class="price-tier">Pro</div>
+      <div class="price-amount" style="background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">PRO</div>
+      <div class="price-period">Unlimited everything</div>
+      <div class="price-features">
+        <div class="price-feat active"><span class="check">✓</span><span>Unlimited messages ∞</span></div>
+        <div class="price-feat active"><span class="check">✓</span><span>All tools, no exceptions</span></div>
+        <div class="price-feat active"><span class="check">✓</span><span>Priority response speed</span></div>
+        <div class="price-feat active"><span class="check">✓</span><span>Direct support</span></div>
+      </div>
+      <a href="/app" class="btn-plan pro">🚀 Go Pro</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <h2>Try <span>KLYZORA STUDIO</span> for free<br>right now</h2>
+  <p>Join and chat with the smartest AI in Moroccan Darija</p>
+  <a href="/app" class="btn-primary" style="font-size:17px;padding:18px 48px">🚀 Start for Free — No Card Needed</a>
+</section>
+
+<!-- BUILT BY -->
+<section style="padding:60px 6%;background:var(--bg);border-top:1px solid var(--border);text-align:center">
+  <p style="font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px">BUILT BY</p>
+  <div style="display:inline-flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:20px 32px">
+    <div style="width:52px;height:52px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#fff;flex-shrink:0">N</div>
+    <div style="text-align:left">
+      <div style="font-size:18px;font-weight:700;color:#fff;font-family:'Orbitron',sans-serif;letter-spacing:1px">NADIR AMINE</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:4px">🇲🇦 Moroccan Developer & AI Builder</div>
+    </div>
+  </div>
+  <p style="font-size:14px;color:var(--text3);margin-top:20px;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.6">
+    Designed and built entirely by a Moroccan developer — with passion for AI, technology, and the Moroccan community.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="KLYZORA STUDIO">
+    <span>KLYZORA STUDIO</span>
+  </div>
+  <p>© 2026 KLYZORA STUDIO — Built by Nadir Amine 🇲🇦</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card,.cap-item,.step,.lang-chip,.price-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
